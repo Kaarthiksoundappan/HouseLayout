@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bathroom Layouts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #e8d5b7, #f5e6d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #8892b0;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .layout-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .layout-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #e8d5b7;
+        }
+        
+        .layout-desc {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+        
+        /* Dimensions */
+        .dim-h, .dim-v {
+            position: absolute;
+            font-size: 0.7rem;
+            color: #5a5a5a;
+            font-weight: 500;
+        }
+        
+        .dim-h {
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .dim-v {
+            right: -35px;
+            top: 50%;
+            transform: rotate(-90deg) translateX(-50%);
+            transform-origin: center;
+        }
+        
+        /* Zone labels */
+        .zone-label {
+            position: absolute;
+            font-size: 0.65rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+        
+        .wet-label {
+            background: #e3f2fd;
+            color: #1565c0;
+            top: 10px;
+        }
+        
+        .dry-label {
+            background: #e8f4ea;
+            color: #2d6a4f;
+        }
+        
+        /* Fixtures */
+        .fixture {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Toilet */
+        .toilet {
+            width: 55px;
+            height: 70px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            border-radius: 8px 8px 28px 28px;
+            border: 2px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .toilet::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 12px;
+            background: #e8e8e8;
+            border-radius: 3px;
+        }
+        
+        /* Sink/Vanity */
+        .sink {
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+            border-radius: 6px;
+            border: 2px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .sink::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 22px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 50%;
+            border: 1px solid #90caf9;
+        }
+        
+        .sink::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #bdbdbd;
+            border-radius: 50%;
+        }
+        
+        /* Mirror */
+        .mirror {
+            background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 50%, #64b5f6 100%);
+            border-radius: 4px;
+            border: 3px solid #8b7355;
+            box-shadow: 
+                0 4px 15px rgba(0,0,0,0.15),
+                inset 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        /* Shower */
+        .shower {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #90caf9;
+            border-radius: 6px;
+            box-shadow: inset 0 0 20px rgba(33, 150, 243, 0.1);
+        }
+        
+        .shower::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #bdbdbd 30%, transparent 30%);
+            background-size: 8px 8px;
+            opacity: 0.5;
+        }
+        
+        /* Compass */
+        .compass {
+            position: absolute;
+            bottom: -80px;
+            right: 10px;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .compass svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .compass-label {
+            font-size: 0.55rem;
+            font-weight: 600;
+            fill: #8892b0;
+        }
+        
+        .compass-center {
+            fill: #e8d5b7;
+        }
+        
+        .compass-arrow-n {
+            fill: #e74c3c;
+        }
+        
+        .compass-arrow-s {
+            fill: #8892b0;
+        }
+
+        /* Features list */
+        .features {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .features h4 {
+            font-size: 0.8rem;
+            color: #e8d5b7;
+            margin-bottom: 10px;
+        }
+        
+        .features ul {
+            list-style: none;
+            font-size: 0.75rem;
+            color: #8892b0;
+        }
+        
+        .features li {
+            padding: 4px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .features li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #e8d5b7;
+        }
+        
+        /* ============================================
+           ATTACHED BATHROOM - 5' x 7'
+           ============================================ */
+        #attached-bathroom {
+            width: 280px;
+            height: 392px;
+            background: linear-gradient(135deg, #f5f0e8 0%, #ebe4d8 100%);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.3),
+                inset 0 0 0 3px #c4b8a5;
+            margin-bottom: 70px;
+        }
+        
+        #attached-bathroom::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 40px 56px;
+            pointer-events: none;
+        }
+        
+        /* Partition - horizontal */
+        #attached-bathroom .partition {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #8b7355, #6b5344);
+            transform: translateY(-50%);
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Wet area door opening */
+        #attached-bathroom .wet-door-opening {
+            position: absolute;
+            top: 50%;
+            left: 8%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 14px;
+            background: #f5f0e8;
+            z-index: 5;
+        }
+        
+        #attached-bathroom .wet-label {
+            left: 15px;
+        }
+        
+        #attached-bathroom .dry-label {
+            bottom: 10px;
+            right: 15px;
+        }
+        
+        /* Shower */
+        #attached-bathroom .shower {
+            left: 50%;
+            transform: translateX(-50%);
+            top: 20px;
+            width: 230px;
+            height: 150px;
+        }
+        
+        /* Mirror - wall-mounted on East wall above basin */
+        #attached-bathroom .mirror {
+            left: 10px;
+            bottom: 3px;
+            width: 80px;
+            height: 15px;
+            border-radius: 2px;
+        }
+        
+        /* Wash basin */
+        #attached-bathroom .sink {
+            left: 10px;
+            bottom: 20px;
+            width: 80px;
+            height: 40px;
+        }
+        
+        /* Toilet - facing South (entrance) */
+        #attached-bathroom .toilet {
+            right: 15px;
+            bottom: 60px;
+            transform: rotate(90deg);
+        }
+        
+        /* Entrance door - South wall */
+        #attached-bathroom .entrance-door {
+            position: absolute;
+            bottom: 120px;
+            left: -2px;
+            width: 12px;
+            height: 50px;
+            background: #f5f0e8;
+            z-index: 5;
+        }
+        
+        /* ============================================
+           COMMON BATHROOM - 5' x 5.6'
+           ============================================ */
+        #common-bathroom {
+            width: 280px;
+            height: 314px;
+            background: linear-gradient(135deg, #f5f0e8 0%, #ebe4d8 100%);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.3),
+                inset 0 0 0 3px #c4b8a5;
+            margin-bottom: 70px;
+        }
+        
+        #common-bathroom::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 56px 56px;
+            pointer-events: none;
+        }
+        
+        /* Partition - horizontal */
+        #common-bathroom .partition {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #8b7355, #6b5344);
+            transform: translateY(-50%);
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Wet area door opening */
+        #common-bathroom .wet-door-opening {
+            position: absolute;
+            top: 50%;
+            left: 12%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 14px;
+            background: #f5f0e8;
+            z-index: 5;
+        }
+        
+        #common-bathroom .wet-label {
+            left: 15px;
+        }
+        
+        #common-bathroom .dry-label {
+            bottom: 50px;
+            right: 15px;
+        }
+        
+        /* Shower */
+        #common-bathroom .shower {
+            left: 50%;
+            transform: translateX(-50%);
+            top: 20px;
+            width: 230px;
+            height: 115px;
+        }
+        
+        /* Toilet - facing South */
+        #common-bathroom .toilet {
+            right: 20px;
+            bottom: 40px;
+            transform: rotate(90deg);
+        }
+        
+        /* Entrance door - East wall, South-East corner */
+        #common-bathroom .entrance-door {
+            position: absolute;
+            bottom: -2px;
+            left: 20px;
+            width: 50px;
+            height: 12px;
+            background: #f5f0e8;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bathroom Layouts</h1>
+    <p class="subtitle">Finalised layouts with dry and wet zone separation</p>
+    
+    <div class="container">
+        <!-- Attached Bathroom -->
+        <div class="layout-card">
+            <h2 class="layout-title">Attached Bathroom</h2>
+            <p class="layout-desc">5' × 7' with 3.5' + 3.5' horizontal split</p>
+            
+            <div id="attached-bathroom">
+                <span class="dim-h">5 ft (60")</span>
+                <span class="dim-v">7 ft (84")</span>
+                
+                <div class="partition"></div>
+                <div class="wet-door-opening"></div>
+                <span class="zone-label wet-label">Wet Zone</span>
+                <span class="zone-label dry-label">Dry Zone</span>
+                
+                <div class="fixture shower">Shower</div>
+                <div class="fixture sink">Basin</div>
+                <div class="fixture mirror">Mirror</div>
+                <div class="fixture toilet">WC</div>
+                <div class="entrance-door"></div>
+                
+                <div class="compass">
+                    <svg viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="28" fill="none" stroke="#3d4f6f" stroke-width="1.5"/>
+                        <polygon class="compass-arrow-n" points="30,8 34,28 30,24 26,28"/>
+                        <polygon class="compass-arrow-s" points="30,52 34,32 30,36 26,32"/>
+                        <polygon class="compass-arrow-s" points="8,30 28,26 24,30 28,34"/>
+                        <polygon class="compass-arrow-s" points="52,30 32,26 36,30 32,34"/>
+                        <circle cx="30" cy="30" r="4" class="compass-center"/>
+                        <text x="30" y="6" text-anchor="middle" class="compass-label">W</text>
+                        <text x="30" y="58" text-anchor="middle" class="compass-label">E</text>
+                        <text x="4" y="33" text-anchor="middle" class="compass-label">S</text>
+                        <text x="56" y="33" text-anchor="middle" class="compass-label">N</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="features">
+                <h4>Key Features</h4>
+                <ul>
+                    <li>Entrance on South wall</li>
+                    <li>Wet zone entrance on left</li>
+                    <li>Basin + mirror on right (East wall)</li>
+                    <li>Toilet facing entrance</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Common Bathroom -->
+        <div class="layout-card">
+            <h2 class="layout-title">Common Bathroom</h2>
+            <p class="layout-desc">5' × 5.6' with 2.8' + 2.8' horizontal split</p>
+            
+            <div id="common-bathroom">
+                <span class="dim-h">5 ft (60")</span>
+                <span class="dim-v">5.6 ft (67")</span>
+                
+                <div class="partition"></div>
+                <div class="wet-door-opening"></div>
+                <span class="zone-label wet-label">Wet Zone</span>
+                <span class="zone-label dry-label">Dry Zone</span>
+                
+                <div class="fixture shower">Shower</div>
+                <div class="fixture toilet">WC</div>
+                <div class="entrance-door"></div>
+                
+                <div class="compass">
+                    <svg viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="28" fill="none" stroke="#3d4f6f" stroke-width="1.5"/>
+                        <polygon class="compass-arrow-n" points="30,8 34,28 30,24 26,28"/>
+                        <polygon class="compass-arrow-s" points="30,52 34,32 30,36 26,32"/>
+                        <polygon class="compass-arrow-s" points="8,30 28,26 24,30 28,34"/>
+                        <polygon class="compass-arrow-s" points="52,30 32,26 36,30 32,34"/>
+                        <circle cx="30" cy="30" r="4" class="compass-center"/>
+                        <text x="30" y="6" text-anchor="middle" class="compass-label">W</text>
+                        <text x="30" y="58" text-anchor="middle" class="compass-label">E</text>
+                        <text x="4" y="33" text-anchor="middle" class="compass-label">S</text>
+                        <text x="56" y="33" text-anchor="middle" class="compass-label">N</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="features">
+                <h4>Key Features</h4>
+                <ul>
+                    <li>Entrance at East-South corner</li>
+                    <li>Wet zone entrance on left</li>
+                    <li>Toilet facing South wall</li>
+                    <li>Shower in wet zone</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
